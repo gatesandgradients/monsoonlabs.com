@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Monsoon Labs | Something's brewing</title>
+  <meta name="description" content="Monsoon Labs is a UAE-based company building products and businesses. Something's brewing.">
+  <meta name="theme-color" content="#0b1416">
+  <meta property="og:title" content="Monsoon Labs">
+  <meta property="og:description" content="Something's brewing.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1416;
+      --ink: #e9efe9;
+      --muted: #8a9a97;
+      --accent: #7fd1c1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; }
+    body {
+      background:
+        radial-gradient(120% 80% at 50% 110%, rgba(127, 209, 193, 0.14), transparent 60%),
+        radial-gradient(80% 60% at 50% -10%, rgba(64, 98, 104, 0.35), transparent 70%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .rain { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+    .rain span {
+      position: absolute; top: -20vh;
+      width: 1px; height: 14vh;
+      background: linear-gradient(to bottom, transparent, rgba(200, 230, 225, 0.28));
+      animation: fall linear infinite;
+    }
+    @keyframes fall { to { transform: translateY(140vh); } }
+    main {
+      position: relative; z-index: 1;
+      height: 100vh; height: 100dvh;
+      display: grid; grid-template-rows: auto 1fr auto;
+      padding: clamp(20px, 4vw, 48px);
+    }
+    header { display: flex; align-items: center; gap: 10px; font-weight: 500; letter-spacing: 0.02em; font-size: 15px; }
+    header svg { width: 22px; height: 22px; }
+    .hero { align-self: center; max-width: 900px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--muted); font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase;
+      margin-bottom: clamp(18px, 3vh, 28px);
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(127, 209, 193, 0.6); animation: pulse 2.4s ease-out infinite; }
+    @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(127, 209, 193, 0); } 100% { box-shadow: 0 0 0 0 rgba(127, 209, 193, 0); } }
+    h1 {
+      font-family: "Fraunces", Georgia, serif; font-weight: 300;
+      font-size: clamp(44px, 9vw, 120px); line-height: 0.98; letter-spacing: -0.03em;
+    }
+    h1 em { font-style: italic; color: var(--accent); }
+    .hero p { margin-top: clamp(18px, 3vh, 28px); max-width: 520px; color: var(--muted); font-size: clamp(15px, 1.6vw, 18px); line-height: 1.6; }
+    footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 13px; }
+    @media (prefers-reduced-motion: reduce) { .rain { display: none; } .dot { animation: none; } }
+  </style>
+</head>
+<body>
+  <div class="rain" aria-hidden="true"></div>
+  <main>
+    <header>
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3c5 7 9 11.5 9 16.5a9 9 0 0 1-18 0C7 14.5 11 10 16 3z" stroke="#7fd1c1" stroke-width="2"/></svg>
+      Monsoon Labs
+    </header>
+    <section class="hero">
+      <div class="eyebrow"><span class="dot"></span>Coming soon</div>
+      <h1>Something's<br><em>brewing.</em></h1>
+      <p>We're a UAE-based studio building products and businesses people use every day. The new home for all of it is on the way.</p>
+    </section>
+    <footer>
+      <span>Dubai, United Arab Emirates</span>
+      <span>&copy; <span id="y">2026</span> Monsoon Labs</span>
+    </footer>
+  </main>
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+    const rain = document.querySelector(".rain");
+    for (let i = 0; i < 60; i++) {
+      const d = document.createElement("span");
+      d.style.left = Math.random() * 100 + "vw";
+      d.style.animationDuration = 1.2 + Math.random() * 1.6 + "s";
+      d.style.animationDelay = -Math.random() * 3 + "s";
+      d.style.opacity = 0.3 + Math.random() * 0.7;
+      rain.appendChild(d);
+    }
+  </script>
+</body>
+</html>
